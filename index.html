@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>这份工作我该跳吗 - 薪资对比计算器</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">这份工作我该跳吗</h1>
+      <p class="subtitle">快输入你的package来对比吧</p>
+    </header>
+
+    <main class="main-content">
+      <div class="calculator-grid">
+        <!-- 旧工作输入 -->
+        <section class="job-input-card">
+          <h2 class="card-title old-job">旧工作</h2>
+          <div class="input-group">
+            <label class="input-label">月薪（税前）</label>
+            <div class="input-wrapper">
+              <input type="number" id="old-monthly-salary" placeholder="例如：25000" class="input-field" />
+              <span class="input-unit">元</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">年终奖</label>
+            <div class="input-wrapper">
+              <input type="number" id="old-year-end-bonus" placeholder="例如：30000" class="input-field" />
+              <span class="input-unit">元</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">五险一金比例</label>
+            <div class="input-wrapper">
+              <input type="number" id="old-insurance-rate" placeholder="例如：10.5" class="input-field" step="0.1" />
+              <span class="input-unit">%</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">每月工作小时数</label>
+            <div class="input-wrapper">
+              <input type="number" id="old-monthly-hours" placeholder="例如：176" class="input-field" />
+              <span class="input-unit">小时</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">工作地区</label>
+            <input type="text" id="old-region" placeholder="例如：上海浦东新区" class="input-field region-input" />
+          </div>
+        </section>
+
+        <!-- 新工作输入 -->
+        <section class="job-input-card">
+          <h2 class="card-title new-job">新工作</h2>
+          <div class="input-group">
+            <label class="input-label">月薪（税前）</label>
+            <div class="input-wrapper">
+              <input type="number" id="new-monthly-salary" placeholder="例如：35000" class="input-field" />
+              <span class="input-unit">元</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">年终奖</label>
+            <div class="input-wrapper">
+              <input type="number" id="new-year-end-bonus" placeholder="例如：50000" class="input-field" />
+              <span class="input-unit">元</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">五险一金比例</label>
+            <div class="input-wrapper">
+              <input type="number" id="new-insurance-rate" placeholder="例如：10.5" class="input-field" step="0.1" />
+              <span class="input-unit">%</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">每月工作小时数</label>
+            <div class="input-wrapper">
+              <input type="number" id="new-monthly-hours" placeholder="例如：200" class="input-field" />
+              <span class="input-unit">小时</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">工作地区</label>
+            <input type="text" id="new-region" placeholder="例如：北京海淀区" class="input-field region-input" />
+          </div>
+        </section>
+      </div>
+
+      <div class="action-area">
+        <button id="calculate-btn" class="calculate-btn">开始计算</button>
+      </div>
+
+      <!-- 计算结果展示 -->
+      <section id="result-section" class="result-section hidden">
+        <h2 class="result-title">对比结果</h2>
+        <div class="result-table">
+          <div class="result-row result-header">
+            <div class="result-cell metric-name">指标</div>
+            <div class="result-cell old-value">旧工作</div>
+            <div class="result-cell new-value">新工作</div>
+          </div>
+          <div class="result-row">
+            <div class="result-cell metric-name">月薪到手</div>
+            <div class="result-cell old-value" id="old-monthly-actual">-</div>
+            <div class="result-cell new-value" id="new-monthly-actual">-</div>
+          </div>
+          <div class="result-row">
+            <div class="result-cell metric-name">年薪到手</div>
+            <div class="result-cell old-value" id="old-yearly-actual">-</div>
+            <div class="result-cell new-value" id="new-yearly-actual">-</div>
+          </div>
+          <div class="result-row">
+            <div class="result-cell metric-name">房租（模拟）</div>
+            <div class="result-cell old-value" id="old-rent">-</div>
+            <div class="result-cell new-value" id="new-rent">-</div>
+          </div>
+          <div class="result-row highlight-row">
+            <div class="result-cell metric-name">去房租后年收入</div>
+            <div class="result-cell old-value" id="old-net-income">-</div>
+            <div class="result-cell new-value" id="new-net-income">-</div>
+          </div>
+          <div class="result-row">
+            <div class="result-cell metric-name">时薪</div>
+            <div class="result-cell old-value" id="old-hourly-rate">-</div>
+            <div class="result-cell new-value" id="new-hourly-rate">-</div>
+          </div>
+        </div>
+
+        <div class="summary-section" id="summary-section">
+          <div class="summary-title">综合建议</div>
+          <div class="summary-content" id="summary-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>薪资计算结果仅供参考，实际收入请以工资条为准</p>
+    </footer>
+  </div>
+
+  <script>
+    // 根据地区生成模拟房租
+    function getSimulatedRent(region) {
+      if (!region) return 3000;
+      
+      const regionLower = region.toLowerCase();
+      
+      // 一线城市核心区租金较高
+      if (regionLower.includes('北京') || regionLower.includes('上海')) {
+        if (regionLower.includes('浦东') || regionLower.includes('海淀') || 
+            regionLower.includes('朝阳') || regionLower.includes('西城') ||
+            regionLower.includes('黄浦') || regionLower.includes('静安')) {
+          return Math.floor(Math.random() * 1500) + 4500; // 4500-6000
+        }
+        return Math.floor(Math.random() * 1000) + 3000; // 3000-4000
+      }
+      
+      if (regionLower.includes('深圳') || regionLower.includes('广州')) {
+        if (regionLower.includes('南山') || regionLower.includes('福田') || 
+            regionLower.includes('天河') || regionLower.includes('越秀')) {
+          return Math.floor(Math.random() * 1500) + 4000; // 4000-5500
+        }
+        return Math.floor(Math.random() * 1000) + 2500; // 2500-3500
+      }
+      
+      // 二线城市
+      if (regionLower.includes('杭州') || regionLower.includes('南京') || 
+          regionLower.includes('成都') || regionLower.includes('武汉') ||
+          regionLower.includes('西安') || regionLower.includes('苏州')) {
+        if (regionLower.includes('滨江') || regionLower.includes('西湖') || 
+            regionLower.includes('高新') || regionLower.includes('科技')) {
+          return Math.floor(Math.random() * 1000) + 3000; // 3000-4000
+        }
+        return Math.floor(Math.random() * 800) + 2000; // 2000-2800
+      }
+      
+      // 其他城市默认
+      return Math.floor(Math.random() * 800) + 1500; // 1500-2300
+    }
+
+    // 简单模拟扣税和五险一金计算
+    function calculateActualSalary(monthlySalary, yearEndBonus, insuranceRate) {
+      // 五险一金个人部分（直接从月薪中扣除）
+      const insuranceAmount = monthlySalary * (insuranceRate / 100);
+      
+      // 个税起征点5000，税率和速算扣除数（简化版）
+      const taxableIncome = monthlySalary - insuranceAmount - 5000;
+      let tax = 0;
+      if (taxableIncome > 0) {
+        if (taxableIncome <= 3000) {
+          tax = taxableIncome * 0.03;
+        } else if (taxableIncome <= 12000) {
+          tax = taxableIncome * 0.10 - 210;
+        } else if (taxableIncome <= 25000) {
+          tax = taxableIncome * 0.20 - 1410;
+        } else if (taxableIncome <= 35000) {
+          tax = taxableIncome * 0.25 - 2660;
+        } else if (taxableIncome <= 55000) {
+          tax = taxableIncome * 0.30 - 4410;
+        } else if (taxableIncome <= 80000) {
+          tax = taxableIncome * 0.35 - 7160;
+        } else {
+          tax = taxableIncome * 0.45 - 15160;
+        }
+      }
+      
+      // 月薪到手
+      const monthlyActual = monthlySalary - insuranceAmount - tax;
+      
+      // 年终奖单独计税（简化）
+      const yearlyBonusTax = yearEndBonus > 0 ? yearEndBonus * 0.10 : 0;
+      const actualYearEndBonus = yearEndBonus - yearlyBonusTax;
+      
+      // 年薪到手 = 月薪到手 * 12 + 年终奖到手
+      const yearlyActual = monthlyActual * 12 + actualYearEndBonus;
+      
+      return {
+        monthlyActual: Math.round(monthlyActual),
+        yearlyActual: Math.round(yearlyActual)
+      };
+    }
+
+    // 计算时薪
+    function calculateHourlyRate(monthlyActual, monthlyHours) {
+      const hourlyRate = (monthlyActual / monthlyHours) * 21.75 / 8; // 换算成标准工时
+      return Math.round(hourlyRate);
+    }
+
+    // 添加对比标记
+    function addComparisonMark(oldValue, newValue, oldCell, newCell, higherIsBetter = true) {
+      oldCell.innerHTML = formatCurrency(oldValue);
+      newCell.innerHTML = formatCurrency(newValue);
+      
+      if (higherIsBetter) {
+        if (newValue > oldValue) {
+          newCell.classList.add('better');
+          newCell.classList.add('highlight-good');
+          oldCell.classList.add('worse');
+        } else if (oldValue > newValue) {
+          oldCell.classList.add('better');
+          newCell.classList.add('worse');
+        } else {
+          oldCell.classList.add('equal');
+          newCell.classList.add('equal');
+        }
+      } else {
+        if (newValue < oldValue) {
+          newCell.classList.add('better');
+          newCell.classList.add('highlight-good');
+          oldCell.classList.add('worse');
+        } else if (oldValue < newValue) {
+          oldCell.classList.add('better');
+          newCell.classList.add('worse');
+        } else {
+          oldCell.classList.add('equal');
+          newCell.classList.add('equal');
+        }
+      }
+    }
+
+    // 格式化货币
+    function formatCurrency(value) {
+      return '¥' + value.toLocaleString('zh-CN');
+    }
+
+    // 主计算函数
+    function calculate() {
+      // 获取输入值
+      const oldData = {
+        monthlySalary: parseFloat(document.getElementById('old-monthly-salary').value) || 0,
+        yearEndBonus: parseFloat(document.getElementById('old-year-end-bonus').value) || 0,
+        insuranceRate: parseFloat(document.getElementById('old-insurance-rate').value) || 10.5,
+        monthlyHours: parseFloat(document.getElementById('old-monthly-hours').value) || 176,
+        region: document.getElementById('old-region').value
+      };
+
+      const newData = {
+        monthlySalary: parseFloat(document.getElementById('new-monthly-salary').value) || 0,
+        yearEndBonus: parseFloat(document.getElementById('new-year-end-bonus').value) || 0,
+        insuranceRate: parseFloat(document.getElementById('new-insurance-rate').value) || 10.5,
+        monthlyHours: parseFloat(document.getElementById('new-monthly-hours').value) || 176,
+        region: document.getElementById('new-region').value
+      };
+
+      // 验证输入
+      if (oldData.monthlySalary === 0 && newData.monthlySalary === 0) {
+        alert('请至少填写一个工作的月薪信息');
+        return;
+      }
+
+      // 计算房租
+      const oldRent = getSimulatedRent(oldData.region);
+      const newRent = getSimulatedRent(newData.region);
+
+      // 计算实际收入
+      const oldSalary = calculateActualSalary(oldData.monthlySalary, oldData.yearEndBonus, oldData.insuranceRate);
+      const newSalary = calculateActualSalary(newData.monthlySalary, newData.yearEndBonus, newData.insuranceRate);
+
+      // 计算时薪
+      const oldHourlyRate = calculateHourlyRate(oldSalary.monthlyActual, oldData.monthlyHours);
+      const newHourlyRate = calculateHourlyRate(newSalary.monthlyActual, newData.monthlyHours);
+
+      // 去房租后的年收入
+      const oldNetIncome = oldSalary.yearlyActual - oldRent * 12;
+      const newNetIncome = newSalary.yearlyActual - newRent * 12;
+
+      // 更新显示 - 月薪到手
+      addComparisonMark(
+        oldSalary.monthlyActual,
+        newSalary.monthlyActual,
+        document.getElementById('old-monthly-actual'),
+        document.getElementById('new-monthly-actual'),
+        true
+      );
+
+      // 更新显示 - 年薪到手
+      addComparisonMark(
+        oldSalary.yearlyActual,
+        newSalary.yearlyActual,
+        document.getElementById('old-yearly-actual'),
+        document.getElementById('new-yearly-actual'),
+        true
+      );
+
+      // 更新显示 - 房租
+      addComparisonMark(
+        oldRent,
+        newRent,
+        document.getElementById('old-rent'),
+        document.getElementById('new-rent'),
+        false
+      );
+
+      // 更新显示 - 去房租后年收入
+      addComparisonMark(
+        oldNetIncome,
+        newNetIncome,
+        document.getElementById('old-net-income'),
+        document.getElementById('new-net-income'),
+        true
+      );
+
+      // 更新显示 - 时薪
+      addComparisonMark(
+        oldHourlyRate,
+        newHourlyRate,
+        document.getElementById('old-hourly-rate'),
+        document.getElementById('new-hourly-rate'),
+        true
+      );
+
+      // 生成综合建议
+      const summaryContent = document.getElementById('summary-content');
+      let betterCount = 0;
+      if (newSalary.yearlyActual > oldSalary.yearlyActual) betterCount++;
+      if (newNetIncome > oldNetIncome) betterCount++;
+      if (newHourlyRate > oldHourlyRate) betterCount++;
+
+      if (betterCount >= 2) {
+        summaryContent.innerHTML = `<span class="recommend-yes">推荐跳槽</span> 新工作在年收入和性价比方面更有优势`;
+        summaryContent.className = 'summary-content recommend';
+      } else if (betterCount === 1) {
+        summaryContent.innerHTML = `<span class="recommend-neutral">谨慎考虑</span> 两份工作各有优劣，建议综合考虑工作强度和发展前景`;
+        summaryContent.className = 'summary-content neutral';
+      } else {
+        summaryContent.innerHTML = `<span class="recommend-no">不建议跳槽</span> 目前来看新工作的综合收益不如旧工作`;
+        summaryContent.className = 'summary-content not-recommend';
+      }
+
+      // 显示结果区域
+      document.getElementById('result-section').classList.remove('hidden');
+      
+      // 滚动到结果区域
+      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 绑定事件
+    document.getElementById('calculate-btn').addEventListener('click', calculate);
+
+    // 回车键快捷计算
+    document.querySelectorAll('.input-field').forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          calculate();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
